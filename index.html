@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Radiation Heating: Black vs Silver (Interactive)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>How colour affects the rate of heat transfer (radiation)</h1>
+    <p>
+      Two identical cans of water are heated by <strong>radiation only</strong>. One can is <strong>dull black</strong> and the other is <strong>shiny silver</strong>.
+      Compare the temperature rise over time and explain the difference.
+    </p>
+  </header>
+
+  <main class="wrap">
+    <!-- LEFT: Apparatus + Graph -->
+    <section class="card">
+      <div class="head">
+        <div class="title">Virtual setup (radiation only)</div>
+        <div class="pill">Time: <strong id="timeLabel">0 min</strong></div>
+      </div>
+      <div class="body">
+        <div class="canvasWrap" aria-label="Apparatus diagram">
+          <canvas id="setupCanvas"></canvas>
+        </div>
+
+        <div class="legend" aria-label="Legend">
+          <div class="key"><span class="swatch black"></span> Dull black can</div>
+          <div class="key"><span class="swatch silver"></span> Shiny silver can</div>
+        </div>
+
+        <div class="grid2" style="margin-top:12px;">
+          <div class="card inner">
+            <div class="head">
+              <div class="title">Temperature–time graph</div>
+              <div class="pill">Units: <strong>°C vs min</strong></div>
+            </div>
+            <div class="body">
+              <div class="canvasWrap" style="aspect-ratio: 16/10;">
+                <canvas id="graphCanvas"></canvas>
+              </div>
+              <div class="small" style="margin-top:8px;">
+                The graph updates as you run the experiment. Black should rise faster because it absorbs more radiant heat.
+              </div>
+            </div>
+          </div>
+
+          <div class="card inner">
+            <div class="head">
+              <div class="title">Results table (auto-filled)</div>
+              <div class="pill">Water volume: <strong>150 cm³</strong></div>
+            </div>
+            <div class="body">
+              <table aria-label="Results table">
+                <thead>
+                  <tr>
+                    <th>Time (min)</th>
+                    <th>Dull black (°C)</th>
+                    <th>Shiny silver (°C)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>0</td>
+                    <td id="t0b">—</td>
+                    <td id="t0s">—</td>
+                  </tr>
+                  <tr>
+                    <td>15</td>
+                    <td id="t15b">—</td>
+                    <td id="t15s">—</td>
+                  </tr>
+                  <tr>
+                    <td>30</td>
+                    <td id="t30b">—</td>
+                    <td id="t30s">—</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div id="conceptHint" class="hint" style="display:none; margin-top:12px;">
+                <strong>Concept:</strong> Dull black surfaces absorb radiant heat more effectively than shiny surfaces, which reflect more radiation.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Controls + Readouts -->
+    <aside class="card">
+      <div class="head">
+        <div class="title">Controls</div>
+        <div class="pill">Start temp: <strong id="initLabel">20°C</strong></div>
+      </div>
+      <div class="body">
+        <div class="controls">
+          <div class="row">
+            <button id="startBtn">Start experiment</button>
+            <button id="advanceBtn" class="ghost" disabled>Advance time</button>
+            <button id="resetBtn" class="danger">Reset</button>
+          </div>
+
+          <div class="row" style="justify-content:space-between;">
+            <span class="pill">Black: <strong id="tempBlack">20.0°C</strong></span>
+            <span class="pill">Silver: <strong id="tempSilver">20.0°C</strong></span>
+          </div>
+
+          <div class="toggle">
+            <input id="continuousAnim" type="checkbox" />
+            <div>
+              <div class="toggleTitle">Continuous animation</div>
+              <div class="small">Smoothly animate between 0 → 15 → 30 minutes.</div>
+            </div>
+          </div>
+
+          <div class="toggle">
+            <input id="enableVars" type="checkbox" />
+            <div>
+              <div class="toggleTitle">Enable variable changes (optional)</div>
+              <div class="small">Allows changing distance, initial temperature, and uncertainty.</div>
+            </div>
+          </div>
+
+          <div id="varsPanel" class="varsPanel" style="display:none;">
+            <label for="distanceRange">Distance from heat source to each can: <strong id="distLabel">10 cm</strong></label>
+            <input id="distanceRange" type="range" min="6" max="14" step="1" value="10" />
+
+            <label for="initRange" class="mt8">Initial water temperature: <strong id="initRangeLabel">20°C</strong></label>
+            <input id="initRange" type="range" min="15" max="30" step="1" value="20" />
+
+            <div class="toggle" style="margin-top:8px;">
+              <input id="uncertainty" type="checkbox" />
+              <div>
+                <div class="toggleTitle">Add measurement uncertainty (±1°C)</div>
+                <div class="small">Mimics small classroom measurement variation.</div>
+              </div>
+            </div>
+
+            <div class="small" style="margin-top:8px;">
+              Tip: Smaller distance increases heating by radiation (stronger intensity).
+            </div>
+          </div>
+
+          <div class="card inner">
+            <div class="head">
+              <div class="title">Student instructions</div>
+            </div>
+            <div class="body">
+              <ol class="small" style="margin:0; padding-left:18px;">
+                <li>Press <strong>Start experiment</strong>.</li>
+                <li>Press <strong>Advance time</strong> to reach 15 min, then 30 min.</li>
+                <li>Compare temperatures and explain why black heats faster.</li>
+              </ol>
+              <div class="small" style="margin-top:10px;">
+                Controlled variables (locked): identical cans, 150 cm³ water each, same distance, heated simultaneously.
+              </div>
+            </div>
+          </div>
+
+          <div class="small" style="opacity:.9;">
+            Note: This simulation focuses on <strong>radiation</strong>. Real experiments may also involve convection and conduction.
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Analytics panel -->
+  <section class="analytics">
+    <details open id="analyticsDetails">
+      <summary>
+        <div class="sumTitle">📋 Real-time action log</div>
+        <div class="sumMeta" id="logMeta">0 actions</div>
+      </summary>
+      <div class="logBody">
+        <div class="logBox" id="logBox" aria-label="Action log"></div>
+        <div class="logBtns">
+          <button id="clearLogBtn" class="ghost">Clear log</button>
+          <button id="toggleLogBtn" class="ghost">Collapse / Expand</button>
+        </div>
+        <div class="small" style="margin-top:8px;">
+          Symbols: ▶ start · ⏭ advance · 🔄 reset · 🎚 slider · ☑ toggle · 🧹 clear
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
